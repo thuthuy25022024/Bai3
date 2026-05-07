@@ -1,0 +1,69 @@
+name: Java CI with Maven
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Triggers: run on every push and every pull_request to any branch.
+# ─────────────────────────────────────────────────────────────────────────────
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+
+jobs:
+  build:
+    name: Build & Test (JDK ${{ matrix.java }})
+    runs-on: ubuntu-latest
+
+    # Run the job against multiple JDK versions for compatibility checking.
+    strategy:
+      matrix:
+        java: [ 11, 17 ]
+      fail-fast: false   # continue other matrix legs even if one fails
+
+    steps:
+      # ── 1. Checkout source code ──────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Set up the requested JDK ──────────────────────────────────────
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ matrix.java }}
+          distribution: temurin        # Eclipse Temurin (formerly AdoptOpenJDK)
+          cache: maven                 # cache ~/.m2 between runs for speed
+
+      # ── 3. Verify Maven is available ─────────────────────────────────────
+      - name: Print tool versions
+        run: |
+          java -version
+          mvn --version
+
+      # ── 4. Run full Maven lifecycle: compile → test → package ─────────────
+      #   mvn verify  =  validate + compile + test + package + verify
+      #   -B           = batch mode (no color, CI-friendly output)
+      #   -e           = print stack traces on error (helps debugging)
+      #   -V           = print Maven/JVM versions at start of build
+      - name: Build with Maven (compile + test + package)
+        run: mvn -B -e -V verify
+
+      # ── 5. Upload the generated JAR as a build artifact ───────────────────
+      #   The JAR is stored under target/ after a successful `package` phase.
+      #   upload-artifact makes it downloadable from the Actions run summary.
+      - name: Upload JAR artifact
+        if: success()               # only upload when previous steps passed
+        uses: actions/upload-artifact@v4
+        with:
+          name: mathutils-jar-jdk${{ matrix.java }}
+          path: target/mathutils-*.jar
+          retention-days: 7         # keep for 7 days then auto-delete
+
+      # ── 6. Upload Surefire test reports (HTML + XML) ─────────────────────
+      #   Useful for inspecting test results even when the build succeeds.
+      - name: Upload Surefire test report
+        if: always()                # upload even when tests fail
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports-jdk${{ matrix.java }}
+          path: target/surefire-reports/
+          retention-days: 7

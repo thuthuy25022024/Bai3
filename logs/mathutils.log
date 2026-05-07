@@ -1,0 +1,58 @@
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - divide() called with a=8, b=-2
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - divide(8, -2) = -4
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - divide() called with a=0, b=5
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - divide(0, 5) = 0
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - divide() called with a=10, b=3
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - divide(10, 3) = 3
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - max() called with a=-2, b=-9
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - max(-2, -9) = -2
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - divide() called with a=10, b=2
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - divide(10, 2) = 5
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - divide() called with a=1000000000, b=1000
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - divide(1000000000, 1000) = 1000000
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - divide() called with a=10, b=0
+2026-05-07 17:39:53 [main] ERROR com.example.MathUtils - Division by zero attempted: divide(10, 0)
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - max() called with a=1, b=99
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - max(1, 99) = 99
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - max() called with a=0, b=0
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - max(0, 0) = 0
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - max() called with a=100, b=50
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - max(100, 50) = 100
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - max() called with a=-1, b=1
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - max(-1, 1) = 1
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - max() called with a=10, b=3
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - max(10, 3) = 10
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - divide() called with a=-8, b=2
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - divide(-8, 2) = -4
+2026-05-07 17:39:53 [main] DEBUG com.example.MathUtils - max() called with a=5, b=5
+2026-05-07 17:39:53 [main] INFO  com.example.MathUtils - max(5, 5) = 5
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - divide() called with a=8, b=-2
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - divide(8, -2) = -4
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - divide() called with a=0, b=5
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - divide(0, 5) = 0
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - divide() called with a=10, b=3
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - divide(10, 3) = 3
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - max() called with a=-2, b=-9
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - max(-2, -9) = -2
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - divide() called with a=10, b=2
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - divide(10, 2) = 5
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - divide() called with a=1000000000, b=1000
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - divide(1000000000, 1000) = 1000000
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - divide() called with a=10, b=0
+2026-05-07 17:46:10 [main] ERROR com.example.MathUtils - Division by zero attempted: divide(10, 0)
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - max() called with a=1, b=99
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - max(1, 99) = 99
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - max() called with a=0, b=0
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - max(0, 0) = 0
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - max() called with a=100, b=50
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - max(100, 50) = 100
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - max() called with a=-1, b=1
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - max(-1, 1) = 1
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - max() called with a=7, b=3
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - max(7, 3) = 7
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - max() called with a=10, b=3
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - max(10, 3) = 10
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - divide() called with a=-8, b=2
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - divide(-8, 2) = -4
+2026-05-07 17:46:10 [main] DEBUG com.example.MathUtils - max() called with a=5, b=5
+2026-05-07 17:46:10 [main] INFO  com.example.MathUtils - max(5, 5) = 5

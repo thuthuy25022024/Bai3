@@ -1,0 +1,45 @@
+name: Java CI – BROKEN BUILD (Debug Demo)
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PURPOSE: Intentionally broken workflow to demonstrate how GitHub Actions
+#          execution logs help you identify and fix build failures.
+#
+# HOW TO USE:
+#   1. Rename this file to ci-broken.yml and push it to a feature branch.
+#   2. Open the Actions tab → observe the red ✗ failure.
+#   3. Click the failed step to read the log and spot the root cause.
+#   4. Apply the fix described in the comments and push again.
+# ─────────────────────────────────────────────────────────────────────────────
+on:
+  push:
+    branches: [ "demo/broken-build" ]   # only fires on this specific branch
+  workflow_dispatch:                     # also allow manual trigger from UI
+
+jobs:
+  build-broken:
+    name: Broken Build Demo
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: 11
+          distribution: temurin
+          cache: maven
+
+      # ── INTENTIONAL FAILURE #1: wrong Maven goal ─────────────────────────
+      # FIX: change `pakage` → `package`
+      # LOG CLUE: Maven prints "[ERROR] Unknown lifecycle phase "pakage"."
+      - name: Build with TYPO in Maven goal
+        run: mvn -B pakage            # <-- typo: "pakage" instead of "package"
+
+      # The step below will be SKIPPED because the step above fails first.
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: mathutils-broken-jar
+          path: target/mathutils-*.jar
